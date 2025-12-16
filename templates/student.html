@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Student Dashboard</h2>
+  <section class="card">
+    <h3>Upload Exam Image</h3>
+    <form method="post" action="/upload" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required />
+      <button type="submit">Upload & Grade</button>
+    </form>
+    <p>Answer key: {{ answer_key.total_questions }} questions</p>
+  </section>
+
+  <section class="card">
+    <h3>Your Submissions</h3>
+    {% if submissions %}
+      <ul class="submissions">
+      {% for s in submissions %}
+        <li>
+          <strong>{{ s.score }}/{{ s.total }}</strong>
+          &mdash; <a href="/uploads/{{ s.filename }}" target="_blank">View image</a>
+          <span class="muted">{{ s.timestamp }}</span>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>No submissions yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}
